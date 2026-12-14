@@ -8,7 +8,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -q CEFR-Quest-Android.zip
+        run: unzip -q -o CEFR-Quest-Android.zip
+      - name: Download Thai fonts (Sarabun, Mitr - SIL Open Font License)
+        run: |
+          D=CEFRQuest/app/src/main/assets/fonts
+          mkdir -p $D
+          B=https://raw.githubusercontent.com/google/fonts/main/ofl
+          for f in sarabun/Sarabun-Regular sarabun/Sarabun-SemiBold sarabun/Sarabun-Bold mitr/Mitr-Medium mitr/Mitr-SemiBold; do
+            curl -fsSL "$B/$f.ttf" -o "$D/$(basename $f).ttf" || echo "font $f not downloaded"
+          done
+          ls -l $D
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
